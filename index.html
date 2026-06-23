@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="estilo.css">
+
+<title>PORTAL DO TERROR - Login</title>
+</head>
+
+<body>
+
+<form id="formLogin">
+<fieldset id="fie">
+<legend>🔥 ACESSO AO FESTIVAL 🔥</legend>
+
+<p>
+<label>Email da Vítima: </label>
+<input type="email" id="loginEmail" required>
+</p>
+
+<p>
+<label>Senha Secreta:</label>
+<input type="password" id="loginSenha" required>
+</p>
+
+<center>
+<button type="submit">ENTRAR NO PESADELO</button>
+</center>
+
+</fieldset>
+</form>
+
+<form id="formCadastro">
+<fieldset id="cad">
+<legend>💀 INSCREVA SUA ALMA 💀</legend>
+
+<p>
+<label>Como devemos chamá-lo?</label>
+<input type="text" id="cadastroNome" required>
+</p>
+
+<p>
+<label>Email para contato póstumo</label>
+<input type="email" id="cadastroEmail" required>
+</p>
+
+<p>
+<label>Crie sua Senha</label>
+<input type="password" id="cadastroSenha" required>
+</p>
+
+<center>
+<button type="submit">CADASTRAR</button>
+<input type="reset" value="Apagar Rastros">
+</center>
+
+</fieldset>
+</form>
+
+<script type="module">
+// IMPORTAÇÕES FIREBASE
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// CONFIG FIREBASE
+const firebaseConfig = {
+
+apiKey: "AIzaSyDDZCyRtIsQR5n4xOk0Ixp90N5Hl91jCW8",
+
+authDomain: "gabizinha-45715.firebaseapp.com",
+
+projectId: "gabizinha-45715",
+
+storageBucket: "gabizinha-45715.firebasestorage.app",
+
+messagingSenderId: "466956925053",
+
+appId: "1:466956925053:web:4153378fad0a31258dd914"
+
+};
+
+// INICIALIZAÇÃO
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// CADASTRO
+document.getElementById("formCadastro").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nome = document.getElementById("cadastroNome").value;
+    const email = document.getElementById("cadastroEmail").value;
+    const senha = document.getElementById("cadastroSenha").value;
+
+    try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, senha);
+        const user = userCredential.user;
+
+        // SALVA DADOS NO FIRESTORE
+        await setDoc(doc(db, "usuarios", user.uid), {
+            nome: nome,
+            email: email
+        });
+
+        alert("Alma cadastrada com sucesso para o festival!");
+    } catch (error) {
+        alert("Erro nas trevas: " + error.message);
+    }
+});
+
+// LOGIN
+document.getElementById("formLogin").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value;
+    const senha = document.getElementById("loginSenha").value;
+
+    try {
+        await signInWithEmailAndPassword(auth, email, senha);
+        window.location.href = "site.html";
+    } catch (error) {
+        alert("Acesso negado pelos espíritos: " + error.message);
+    }
+});
+</script>
+
+</body>
+</html>

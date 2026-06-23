@@ -1,0 +1,182 @@
+﻿﻿/* --- TEMA: FESTIVAL DO HORROR --- */
+
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: #000000;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Estrutura principal */
+
+header {
+    width: 100%;
+    height: 13%;
+    background-color: #000000;
+    color: #ff0000;
+    text-align: center;
+    padding: 5px;
+    border-bottom: 2px solid #8b0000;
+}
+
+nav {
+    background-color: #000000;
+    height: 20px;
+    width: 100%;
+    padding: 5px;
+    text-align: center;
+    word-spacing: 5.2em;
+    color: #ffffff;
+    border-bottom: 1px solid #8b0000;
+}
+
+section {
+    min-height: 800px;
+    width: 70%;
+    float: left;
+    padding: 20px;
+    text-align: center;
+    color: #ffffff;
+    box-sizing: border-box;
+    background-color: #000000;
+}
+
+aside {
+    min-height: 800px;
+    width: 25%;
+    background-color: #000000;
+    float: right;
+    padding: 20px;
+    border-left: 2px solid #8b0000;
+    color: #ff0000;
+    box-sizing: border-box;
+}
+
+footer {
+    width: 100%;
+    background-color: #000000;
+    color: #ff0000;
+    clear: both;
+    text-align: center;
+    padding: 15px 5px;
+    border-top: 2px solid #8b0000;
+}
+
+/* --- LOGIN E CADASTRO --- */
+
+#formLogin,
+#formCadastro {
+    width: 350px;
+    margin: 40px auto;
+    background-color: #000000;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #8b0000;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+}
+
+fieldset {
+    border: 1px solid #8b0000;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+legend {
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff0000;
+    font-size: 1.3em;
+    text-align: center;
+    padding: 0 10px;
+}
+
+label {
+    color: #ffffff;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #8b0000;
+    border-radius: 3px;
+    outline: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
+    box-shadow: 0 0 15px #ff0000;
+    border-color: #ff0000;
+}
+
+button,
+input[type="reset"] {
+    background-color: #8b0000;
+    color: #ffffff;
+    border: 1px solid #ff0000;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    transition: 0.3s;
+    margin: 10px 5px;
+    border-radius: 4px;
+}
+
+button:hover,
+input[type="reset"]:hover {
+    background-color: #ff0000;
+    color: #000000;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+/* Links */
+
+a {
+    color: #ff3333;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+/* Títulos */
+
+h1,
+h2,
+h3 {
+    color: #ff0000;
+    text-shadow: 0 0 10px #8b0000;
+}
+
+/* Barra de rolagem */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8b0000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff0000;
+}
